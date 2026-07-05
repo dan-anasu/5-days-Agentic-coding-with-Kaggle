@@ -1,0 +1,7 @@
+rules:
+  - id: detect-hardcoded-google-api-key
+    pattern-regex: "AIzaSy[A-Za-z0-9_\\-]*"
+    message: "Critical Security Violation: A hardcoded Google API key or key-like prefix has been detected. Do not check keys or secrets into source control. Store secrets securely using environment variables or Secret Manager."
+    languages:
+      - python
+    severity: ERROR

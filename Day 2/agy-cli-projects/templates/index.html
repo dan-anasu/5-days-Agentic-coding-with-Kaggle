@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BigQuery Pulse - Release Notes & Tweet Share</title>
+    <!-- Meta tags for SEO -->
+    <meta name="description" content="Stay up-to-date with Google BigQuery Release Notes. Parse updates, filter categories, and share them directly on Twitter/X with a customized preview.">
+    <meta name="keywords" content="Google Cloud, BigQuery, Release Notes, Twitter Share, Developer Tool, Database Updates">
+    
+    <!-- Google Fonts: Outfit (headings) and Inter (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body class="dark-theme">
+    <div class="stars-bg"></div>
+    <div class="glowing-orb orb-1"></div>
+    <div class="glowing-orb orb-2"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="url(#logo-grad-1)"/>
+                    <path d="M2 17L12 22L22 17M2 12L12 17L22 12" stroke="url(#logo-grad-2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <defs>
+                        <linearGradient id="logo-grad-1" x1="2" y1="2" x2="22" y2="12" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#38BDF8"/>
+                            <stop offset="1" stop-color="#A78BFA"/>
+                        </linearGradient>
+                        <linearGradient id="logo-grad-2" x1="2" y1="12" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#38BDF8"/>
+                            <stop offset="1" stop-color="#A78BFA"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <div class="logo-text">
+                    <h1>BigQuery <span class="gradient-text">Pulse</span></h1>
+                    <p class="tagline">Developer Release Tracker</p>
+                </div>
+            </div>
+            
+            <div class="header-actions">
+                <div class="cache-status" id="cacheStatus">
+                    <span class="status-dot"></span>
+                    <span id="cacheText">Syncing feed...</span>
+                </div>
+                <button class="btn-theme-toggle" id="themeToggleBtn" title="Toggle Light/Dark Mode">
+                    <!-- Sun Icon -->
+                    <svg class="theme-icon icon-sun icon-stroke" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"/>
+                        <line x1="12" y1="1" x2="12" y2="3"/>
+                        <line x1="12" y1="21" x2="12" y2="23"/>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                        <line x1="1" y1="12" x2="3" y2="12"/>
+                        <line x1="21" y1="12" x2="23" y2="12"/>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                    </svg>
+                    <!-- Moon Icon -->
+                    <svg class="theme-icon icon-moon icon-stroke" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                </button>
+                <button class="btn btn-export" id="exportCsvBtn" title="Export to CSV" style="display: none;">
+                    <svg class="icon-export icon-stroke" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                    </svg>
+                    <span>Export CSV</span>
+                </button>
+                <button class="btn btn-refresh" id="refreshBtn" title="Refresh Release Notes">
+                    <svg class="icon-refresh" id="refreshIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+                    </svg>
+                    <span>Refresh</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Grid -->
+        <main class="dashboard-grid">
+            <!-- Left Column: Search, Filters, and Release Notes List -->
+            <section class="main-content">
+                <div class="control-panel">
+                    <!-- Search Bar -->
+                    <div class="search-wrapper">
+                        <svg class="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"/>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                        <input type="text" id="searchInput" placeholder="Search release notes by keywords, features...">
+                        <button class="search-clear" id="searchClearBtn" style="display: none;">&times;</button>
+                    </div>
+                    
+                    <!-- Filter Tabs -->
+                    <div class="filters-container">
+                        <div class="filters-scroll" id="filtersContainer">
+                            <button class="filter-tab active" data-category="all">All Updates</button>
+                            <button class="filter-tab" data-category="feature">Features</button>
+                            <button class="filter-tab" data-category="announcement">Announcements</button>
+                            <button class="filter-tab" data-category="deprecation">Deprecations</button>
+                            <button class="filter-tab" data-category="issue">Issues</button>
+                            <button class="filter-tab" data-category="resolved">Resolved</button>
+                            <button class="filter-tab" data-category="other">Others</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Release Notes List -->
+                <div class="cards-list-container">
+                    <div class="cards-list" id="cardsList">
+                        <!-- Skeletons (Loading State) -->
+                        <div class="skeleton-card"></div>
+                        <div class="skeleton-card"></div>
+                        <div class="skeleton-card"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Column: Sidebar for Detailed Selection & Tweet Sharing -->
+            <aside class="sidebar" id="sidebar">
+                <!-- Empty State (Shown when nothing is selected) -->
+                <div class="sidebar-empty-state" id="sidebarEmptyState">
+                    <div class="empty-graphic">
+                        <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <radialGradient id="empty-glow" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.15"/>
+                                    <stop offset="100%" stop-color="#0B0C10" stop-opacity="0"/>
+                                </radialGradient>
+                            </defs>
+                            <circle cx="100" cy="100" r="70" fill="url(#empty-glow)" />
+                            <!-- Floating Twitter Icon -->
+                            <path d="M125 75L110 88L115 105L100 95L85 105L90 88L75 75L93 73L100 55L107 73L125 75Z" fill="#A78BFA" opacity="0.4" class="anim-float-fast" />
+                            <!-- Document Icon -->
+                            <rect x="75" y="65" width="50" height="70" rx="6" stroke="#94A3B8" stroke-width="2" stroke-dasharray="3 3"/>
+                            <line x1="85" y1="85" x2="115" y2="85" stroke="#94A3B8" stroke-width="2"/>
+                            <line x1="85" y1="100" x2="115" y2="100" stroke="#38BDF8" stroke-width="2" />
+                            <line x1="85" y1="115" x2="105" y2="115" stroke="#94A3B8" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <h3>Select an Update</h3>
+                    <p>Click on any release card to view details, inspect code, and compose a tweet about it.</p>
+                </div>
+
+                <!-- Tweet Composer Panel (Hidden initially) -->
+                <div class="tweet-composer-panel" id="tweetComposerPanel" style="display: none;">
+                    <div class="composer-header">
+                        <h2>Share Update</h2>
+                        <button class="close-composer" id="closeComposerBtn" title="Close Panel">&times;</button>
+                    </div>
+                    
+                    <!-- Selected Card Details Preview -->
+                    <div class="composer-source-preview">
+                        <div class="preview-meta">
+                            <span class="category-badge badge-feature" id="previewCategory">Feature</span>
+                            <span class="preview-date" id="previewDate">June 17, 2026</span>
+                        </div>
+                        <h3 class="preview-title" id="previewTitle">Autonomous Embedding Generation</h3>
+                        <div class="preview-body-collapsed" id="previewBody">
+                            <!-- Raw summary content will render here -->
+                        </div>
+                        <a href="#" target="_blank" class="source-link" id="previewLink">
+                            <span>Read full Google documentation</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <!-- Tweet Textarea & Tools -->
+                    <div class="composer-editor">
+                        <label for="tweetText">Tweet Draft</label>
+                        <div class="textarea-wrapper">
+                            <textarea id="tweetText" rows="6" placeholder="What's happening?"></textarea>
+                        </div>
+                        <div class="composer-footer">
+                            <div class="char-count-wrapper">
+                                <svg class="progress-ring" width="28" height="28">
+                                    <circle class="progress-ring__bg" stroke="rgba(255,255,255,0.08)" stroke-width="3" fill="transparent" r="11" cx="14" cy="14"/>
+                                    <circle class="progress-ring__circle" id="charProgress" stroke="#38BDF8" stroke-width="3" fill="transparent" r="11" cx="14" cy="14"/>
+                                </svg>
+                                <span class="char-count" id="charCount">280</span>
+                            </div>
+                            
+                            <button class="btn btn-tweet" id="tweetBtn">
+                                <svg class="twitter-icon" viewBox="0 0 24 24" fill="currentColor">
+                                    <!-- Modern X logo -->
+                                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                                </svg>
+                                <span>Tweet This</span>
+                            </button>
+                        </div>
+                        <div class="composer-suggestions">
+                            <span class="suggestion-label">Quick Hashtags:</span>
+                            <div class="suggestion-tags">
+                                <button class="tag-btn" data-tag="#BigQuery">#BigQuery</button>
+                                <button class="tag-btn" data-tag="#GoogleCloud">#GCP</button>
+                                <button class="tag-btn" data-tag="#DataAnalytics">#Analytics</button>
+                                <button class="tag-btn" data-tag="#DataEngineering">#DataEng</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
